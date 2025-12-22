@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片字幕生成器</title>
+    <meta name="description" content="在线图片字幕生成工具，为图片添加多行文字字幕，支持自定义样式">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1 class="title">图片字幕生成器</h1>
+
+        <div class="main-content">
+            <!-- 左侧控制面板 -->
+            <div class="control-panel">
+                <!-- 图片上传区域 -->
+                <section class="section">
+                    <h2 class="section-title">上传图片</h2>
+                    <div class="upload-area">
+                        <input type="file" id="imageUpload" accept="image/*" hidden>
+                        <button class="btn btn-primary" id="uploadBtn">
+                            <span class="btn-icon">+</span> 选择图片
+                        </button>
+                        <p class="file-name" id="fileName"></p>
+                    </div>
+                </section>
+
+                <!-- 字幕设置区域 -->
+                <section class="section">
+                    <h2 class="section-title">字幕设置</h2>
+                    <div class="settings-grid">
+                        <!-- 行间距 -->
+                        <div class="setting-item">
+                            <label for="lineSpacing">行间距</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="lineSpacing" value="10" min="0" max="50">
+                                <span class="unit">px</span>
+                            </div>
+                        </div>
+
+                        <!-- 字体大小 -->
+                        <div class="setting-item">
+                            <label for="fontSize">字体大小</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="fontSize" value="40" min="12" max="100">
+                                <span class="unit">px</span>
+                            </div>
+                        </div>
+
+                        <!-- 字体颜色 -->
+                        <div class="setting-item">
+                            <label for="fontColor">字体颜色</label>
+                            <div class="color-input">
+                                <input type="color" id="fontColorPicker" value="#FFFFFF">
+                                <input type="text" id="fontColor" value="#FFFFFF" maxlength="7">
+                            </div>
+                        </div>
+
+                        <!-- 蒙版颜色 -->
+                        <div class="setting-item">
+                            <label for="maskColor">蒙版颜色</label>
+                            <div class="color-input">
+                                <input type="color" id="maskColorPicker" value="#000000">
+                                <input type="text" id="maskColor" value="#000000" maxlength="7">
+                            </div>
+                        </div>
+
+                        <!-- 字体样式 -->
+                        <div class="setting-item">
+                            <label for="fontFamily">字体样式</label>
+                            <select id="fontFamily">
+                                <option value="Microsoft YaHei">微软雅黑</option>
+                                <option value="SimSun">宋体</option>
+                                <option value="SimHei">黑体</option>
+                                <option value="Arial">Arial</option>
+                                <option value="Georgia">Georgia</option>
+                                <option value="Times New Roman">Times New Roman</option>
+                            </select>
+                        </div>
+
+                        <!-- 字体粗细 -->
+                        <div class="setting-item">
+                            <label for="fontWeight">字体粗细</label>
+                            <select id="fontWeight">
+                                <option value="300">细体</option>
+                                <option value="400" selected>正常</option>
+                                <option value="700">粗体</option>
+                                <option value="900">特粗</option>
+                            </select>
+                        </div>
+
+                        <!-- 上下边距 -->
+                        <div class="setting-item">
+                            <label for="verticalPadding">上下边距</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="verticalPadding" value="15" min="5" max="30">
+                                <span class="unit">px</span>
+                            </div>
+                        </div>
+
+                        <!-- 左右内边距 -->
+                        <div class="setting-item">
+                            <label for="horizontalPadding">左右内边距</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="horizontalPadding" value="20" min="10" max="50">
+                                <span class="unit">px</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 字幕内容区域 -->
+                <section class="section">
+                    <h2 class="section-title">字幕内容</h2>
+                    <textarea id="captionText"
+                        placeholder="请输入字幕内容，每行一条字幕&#10;例如：&#10;这是Manus的相关照片&#10;也是一个历史性的时刻&#10;Manus不一定会笑到最后&#10;但世界已经因此开始发生一些变化"
+                        rows="8"></textarea>
+                </section>
+
+                <!-- 操作按钮区域 -->
+                <div class="action-buttons">
+                    <button class="btn btn-primary btn-large" id="generateBtn">
+                        生成字幕图片
+                    </button>
+                    <button class="btn btn-secondary btn-large" id="saveBtn" disabled>
+                        保存图片
+                    </button>
+                    <button class="btn btn-success btn-large" id="successBtn" style="display: none;">
+                        字幕图片生成成功！
+                    </button>
+                </div>
+            </div>
+
+            <!-- 右侧预览区域 -->
+            <div class="preview-panel">
+                <h2 class="section-title">预览</h2>
+                <div class="preview-container" id="previewContainer">
+                    <canvas id="previewCanvas"></canvas>
+                    <div class="preview-placeholder" id="previewPlaceholder">
+                        <p>请上传图片并输入字幕内容</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+
+</html>
